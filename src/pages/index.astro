@@ -1,30 +1,35 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { Image } from 'astro:assets';
+import photo from '../assets/cyrille.jpg';
 import { site, services, projects, skills, timeline } from '../data/site';
 ---
 <Layout>
-  <!-- Accueil -->
   <section class="hero">
-    <div class="container">
-      <p class="eyebrow">// {site.title}</p>
-      <h1>Je conçois et développe vos applications web, <span class="hl">du front à l'API.</span></h1>
-      <p class="lead">
-        Développeur full-stack depuis 7 ans, spécialisé Angular, React, Symfony et NestJS.
-        J'interviens sur vos projets en télétravail ou sur site, autour de Douai, Valenciennes et Lille.
-      </p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#contact">Parler de votre projet</a>
-        <a class="btn" href="#realisations">Voir mes réalisations</a>
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">// {site.title}</p>
+        <h1>Je conçois et développe vos applications web, <span class="hl">du front à l'API.</span></h1>
+        <p class="lead">
+          Développeur full-stack depuis 7 ans, spécialisé Angular, React, Symfony et NestJS.
+          J'interviens sur vos projets en télétravail ou sur site, autour de Douai, Valenciennes et Lille.
+        </p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">Parler de votre projet</a>
+          <a class="btn" href="#realisations">Voir mes réalisations</a>
+        </div>
+        <ul class="facts">
+          <li><strong>7 ans</strong> d'expérience</li>
+          <li><strong>Full-stack</strong> front, back, déploiement</li>
+          <li><strong>{site.remote}</strong></li>
+        </ul>
       </div>
-      <ul class="facts">
-        <li><strong>7 ans</strong> d'expérience</li>
-        <li><strong>Full-stack</strong> front, back, déploiement</li>
-        <li><strong>{site.remote}</strong></li>
-      </ul>
+      <div class="portrait">
+        <Image src={photo} alt="Cyrille Paillard, développeur full-stack" width={420} height={420} loading="eager" />
+      </div>
     </div>
   </section>
 
-  <!-- Services -->
   <section id="services">
     <div class="container">
       <p class="eyebrow">// services</p>
@@ -40,7 +45,6 @@ import { site, services, projects, skills, timeline } from '../data/site';
     </div>
   </section>
 
-  <!-- Réalisations -->
   <section id="realisations">
     <div class="container">
       <p class="eyebrow">// réalisations</p>
@@ -58,7 +62,6 @@ import { site, services, projects, skills, timeline } from '../data/site';
     </div>
   </section>
 
-  <!-- Compétences -->
   <section id="competences">
     <div class="container">
       <p class="eyebrow">// compétences</p>
@@ -74,7 +77,6 @@ import { site, services, projects, skills, timeline } from '../data/site';
     </div>
   </section>
 
-  <!-- Parcours -->
   <section id="parcours">
     <div class="container">
       <p class="eyebrow">// parcours</p>
@@ -99,7 +101,6 @@ import { site, services, projects, skills, timeline } from '../data/site';
     </div>
   </section>
 
-  <!-- Contact -->
   <section id="contact">
     <div class="container contact card">
       <div>
@@ -142,4 +143,19 @@ import { site, services, projects, skills, timeline } from '../data/site';
   .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; padding: 2.5rem; }
   .contact h2 { margin-bottom: .5rem; }
   .links { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
+  .portrait { justify-self: center; position: relative; }
+  .portrait::before {
+    content: ''; position: absolute; inset: 14px -14px -14px 14px;
+    border: 2px solid var(--accent); border-radius: 24px; z-index: -1;
+  }
+  .portrait img {
+    width: min(100%, 380px); height: auto; aspect-ratio: 1;
+    object-fit: cover; border-radius: 24px; border: 1px solid var(--line);
+  }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .portrait { order: -1; justify-self: start; }
+    .portrait img { width: 180px; }
+  }
 </style>
