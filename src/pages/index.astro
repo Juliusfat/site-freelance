@@ -1,59 +1,145 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Layout from '../layouts/Layout.astro';
+import { site, services, projects, skills, timeline } from '../data/site';
 ---
+<Layout>
+  <!-- Accueil -->
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">// {site.title}</p>
+      <h1>Je conçois et développe vos applications web, <span class="hl">du front à l'API.</span></h1>
+      <p class="lead">
+        Développeur full-stack depuis 7 ans, spécialisé Angular, React, Symfony et NestJS.
+        J'interviens sur vos projets en télétravail ou sur site, autour de Douai, Valenciennes et Lille.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contact">Parler de votre projet</a>
+        <a class="btn" href="#realisations">Voir mes réalisations</a>
+      </div>
+      <ul class="facts">
+        <li><strong>7 ans</strong> d'expérience</li>
+        <li><strong>Full-stack</strong> front, back, déploiement</li>
+        <li><strong>{site.remote}</strong></li>
+      </ul>
+    </div>
+  </section>
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
-</html>
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <p class="eyebrow">// services</p>
+      <h2>Ce que je peux faire pour vous</h2>
+      <div class="grid grid-2">
+        {services.map((s) => (
+          <article class="card">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Réalisations -->
+  <section id="realisations">
+    <div class="container">
+      <p class="eyebrow">// réalisations</p>
+      <h2>Projets sur lesquels j'ai travaillé</h2>
+      <div class="grid grid-2">
+        {projects.map((p) => (
+          <article class="card">
+            <p class="meta">{p.period} · {p.role}</p>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <ul class="tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Compétences -->
+  <section id="competences">
+    <div class="container">
+      <p class="eyebrow">// compétences</p>
+      <h2>Stack technique</h2>
+      <div class="grid skills">
+        {skills.map((g) => (
+          <div>
+            <h3>{g.group}</h3>
+            <ul class="tags">{g.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Parcours -->
+  <section id="parcours">
+    <div class="container">
+      <p class="eyebrow">// parcours</p>
+      <h2>Mon parcours</h2>
+      <p class="lead">
+        Après une reconversion en 2017, je me suis spécialisé dans le développement web.
+        J'ai travaillé en agence sur des sites de grandes marques, puis en produit sur une
+        plateforme à impact social. Curieux et en veille permanente, je m'adapte vite
+        aux nouveaux contextes techniques.
+      </p>
+      <ol class="timeline">
+        {timeline.map((t) => (
+          <li>
+            <span class="when">{t.period}</span>
+            <div>
+              <strong>{t.title}</strong>
+              <span class="where">{t.place}</span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container contact card">
+      <div>
+        <p class="eyebrow">// contact</p>
+        <h2>Un projet, une mission ?</h2>
+        <p>Décrivez-moi votre besoin, je vous réponds rapidement.</p>
+      </div>
+      <div class="links">
+        <a class="btn btn-primary" href={`mailto:${site.email}`}>{site.email}</a>
+        {site.phone && <a class="btn" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}
+        <a class="btn" href={site.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        {site.github && <a class="btn" href={site.github} target="_blank" rel="noopener">GitHub</a>}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .hero { border-top: 0; padding: 7rem 0 5rem; }
+  .hl { color: var(--accent); }
+  .cta { display: flex; flex-wrap: wrap; gap: .8rem; margin: 2rem 0 3rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 2.5rem; padding: 0; margin: 0; list-style: none; color: var(--muted); }
+  .facts strong { display: block; color: var(--text); font-size: 1.3rem; }
+
+  .meta { font-family: var(--mono); font-size: .8rem; margin-bottom: .4rem !important; }
+
+  .skills { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .skills .tags { margin-top: .4rem; }
+
+  .timeline { list-style: none; padding: 0; margin: 2.5rem 0 0; border-left: 2px solid var(--line); }
+  .timeline li { display: grid; grid-template-columns: 130px 1fr; gap: 1rem; padding: 0 0 1.6rem 1.4rem; position: relative; }
+  .timeline li::before {
+    content: ''; position: absolute; left: -7px; top: .45rem;
+    width: 12px; height: 12px; border-radius: 50%; background: var(--accent);
+  }
+  .when { font-family: var(--mono); font-size: .85rem; color: var(--muted); padding-top: .15rem; }
+  .where { display: block; color: var(--muted); }
+  @media (max-width: 560px) { .timeline li { grid-template-columns: 1fr; gap: .2rem; } }
+
+  .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2rem; padding: 2.5rem; }
+  .contact h2 { margin-bottom: .5rem; }
+  .links { display: flex; flex-wrap: wrap; gap: .7rem; }
+</style>

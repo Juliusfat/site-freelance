@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../data/site';
+---
+<Layout title={`Mentions légales — ${site.name}`}>
+  <section class="legal">
+    <div class="container">
+      <h1>Mentions légales</h1>
+
+      <h2>Éditeur du site</h2>
+      <p>
+        {site.name} — Entrepreneur individuel<br />
+        SIRET : <mark>À COMPLÉTER</mark><br />
+        Adresse : <mark>À COMPLÉTER</mark>, 59171 Hornaing<br />
+        E-mail : <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        Directeur de la publication : {site.name}
+      </p>
+
+      <h2>Hébergement</h2>
+      <p><mark>À COMPLÉTER</mark> — nom, adresse et téléphone de l'hébergeur (ex. Cloudflare, Netlify, Vercel).</p>
+
+      <h2>Données personnelles</h2>
+      <p>
+        Ce site ne dépose pas de cookie publicitaire. Les informations que vous transmettez par e-mail
+        servent uniquement à répondre à votre demande. Vous pouvez demander leur suppression à tout
+        moment à l'adresse ci-dessus.
+      </p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal { border-top: 0; }
+  .legal h2 { font-size: 1.3rem; margin-top: 2.5rem; }
+  .legal p { color: var(--muted); }
+  mark { background: #fde68a; color: #111; padding: 0 .3rem; border-radius: 4px; }
+</style>
