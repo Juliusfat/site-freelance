@@ -1,4 +1,3 @@
-// Toutes les informations du site sont ici : modifie ce fichier pour mettre à jour le contenu.
 
 export const site = {
   name: 'Cyrille Paillard',
@@ -9,10 +8,10 @@ export const site = {
   location: 'Hornaing (59) — Douai, Valenciennes, Lille',
   remote: 'Télétravail ou sur site',
   email: 'juliusfat@hotmail.fr', // idéalement : contact@ton-domaine.fr
-  phone: '06 22 57 65 98', // mets '' pour ne pas l'afficher
-  linkedin: 'https://www.linkedin.com/in/cyrillepaillard-public',
-  github: '', // ex. 'https://github.com/ton-pseudo'
-  url: 'https://www.exemple.fr', // ton futur nom de domaine
+  phone: '06 22 57 65 98',
+  linkedin: 'https://www.linkedin.com/in/cyrille-paillard-public',
+  github: 'Juliusfat',
+  url: 'https://www.cyrille.paillard.fr', 
 };
 
 export const services = [
