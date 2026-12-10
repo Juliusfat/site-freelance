@@ -10,7 +10,7 @@ export const site = {
   email: 'juliusfat@hotmail.fr', // idéalement : contact@ton-domaine.fr
   phone: '06 22 57 65 98',
   linkedin: 'https://www.linkedin.com/in/cyrille-paillard-public',
-  github: 'Juliusfat',
+  github: 'https://github.com/Juliusfat',
   url: 'https://www.cyrille.paillard.fr', 
 };
 
